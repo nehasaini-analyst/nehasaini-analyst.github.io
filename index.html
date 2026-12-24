@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Neha Saini portfolio</title>
-<meta name="claude:search" content="Portfolio website of Neha Saini, an entry-level Business Analyst. It walks through one sample project, a school fee reminder app: the problem, process flow, requirements, user stories, tests and the rules for an AI assistant you can try. Maroon and pink, styled like a stamped school fee card. Also called a BA portfolio, case study or personal website.">
+<meta name="claude:search" content="Portfolio website of Neha Saini, an entry-level Business Analyst. It walks through one sample project, a school fee reminder app: the problem, process flow, requirements, user stories, tests and the rules for an AI assistant, with a link to a working demo app. Maroon and pink, styled like a stamped school fee card. Also called a BA portfolio, case study or personal website.">
 <meta name="description" content="Neha Saini, entry-level Business Analyst. See how a school fee problem becomes requirements, user stories, tests and clear rules for an AI assistant.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +70,7 @@ h1{font-size:clamp(68px,10vw,124px);font-weight:700;line-height:.86;margin-inlin
       <p class="role">Entry-level Business Analyst</p>
       <p class="lead">I find out what people need, then write it clearly enough to build and test.</p>
       <p>Master's in Computer Science and Bachelor of Education. Open to remote roles in India.</p>
-      <div class="act"><a class="btn" href="#project">See the sample project</a><a href="mailto:nehasaini.analyst@gmail.com">nehasaini.analyst@gmail.com</a></div>
+      <div class="act"><a class="btn" href="fee-app.html">Try the working app</a><a href="mailto:nehasaini.analyst@gmail.com">nehasaini.analyst@gmail.com</a></div>
     </div>
     <div class="pic" role="img" aria-label="A paper school fee card with three stamped payments, the third one late. A phone reminder covers the empty space for the fourth stamp.">
       <div class="card">
@@ -96,6 +96,7 @@ h1{font-size:clamp(68px,10vw,124px);font-weight:700;line-height:.86;margin-inlin
 .who dt{font:600 26px/1.1 Khand,"Arial Narrow",Arial,sans-serif}
 .who div{border-top:3px solid var(--link);padding-top:14px}
 .note{margin-top:16px;color:var(--soft)}
+.btn.dark{background:var(--maroon);color:#fff!important}.btn.dark:hover{background:#4b0e22}
 .flow{margin-top:52px;display:grid;gap:14px}
 .flow h3+ol{margin-top:4px}.flow ol+h3{margin-top:22px}
 .flow ol{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}
@@ -107,7 +108,8 @@ h1{font-size:clamp(68px,10vw,124px);font-weight:700;line-height:.86;margin-inlin
 <section class="band" id="project">
   <h2>School Fee Reminder App</h2>
   <p class="lead" style="margin-top:16px">Parents forget fee dates, so the school office spends days calling them one by one. This app reminds parents in time, and an AI assistant answers their simple fee questions.</p>
-  <p class="note">This is a practice project that shows how I work. The school, people and amounts are samples.</p>
+  <p class="note">This is a practice project that shows how I work. The school, people and amounts are samples. The demo was built with AI tools from the requirements below.</p>
+  <p style="margin-top:22px"><a class="btn dark" href="fee-app.html">Open the working app</a></p>
   <dl class="who">
     <div><dt>Parent</dt><dd>Wants to know the amount and the last date, and to pay without visiting the school.</dd></div>
     <div><dt>Accounts clerk</dt><dd>Wants fewer phone calls and a correct record of who has paid.</dd></div>
@@ -135,7 +137,7 @@ h1{font-size:clamp(68px,10vw,124px);font-weight:700;line-height:.86;margin-inlin
 </style>
 <section class="band trace" id="requirements">
   <h2>From a complaint to a tested feature</h2>
-  <p class="lead" style="margin-top:16px">Each requirement starts with something a person said, and ends with a test that proves it works.</p>
+  <p class="lead" style="margin-top:16px">Each requirement starts with something a person said, and ends with a test that proves it works. <a href="fee-app.html#tests">Run the tests in the app</a>.</p>
   <div class="t"><div><blockquote>“I forgot the date and had to pay a late fee.”</blockquote><cite>Parent</cite></div>
     <p><b>Requirement 1</b>Send a reminder 7 days and 1 day before the last date, by app and SMS.</p>
     <p><b>User story</b>As a parent, I want a reminder before the last date, so that I can pay on time.</p>
@@ -200,7 +202,7 @@ h1{font-size:clamp(68px,10vw,124px);font-weight:700;line-height:.86;margin-inlin
         <div class="msgs"><p id="q">When is my next fee due?</p><p id="a">₹7,200 for January to March is due on 15 January 2027.</p></div>
         <div class="why"><span class="stamp" id="s">ANSWER</span><p id="w">The date and amount are in the school's fee record.</p></div>
       </div>
-      <p class="note">This is a mock-up with fixed replies. It shows the rules, not a live AI.</p>
+      <p class="note">This is a mock-up with fixed replies. It shows the rules, not a live AI. <a href="fee-app.html" style="color:#fff">Type your own question in the app</a>.</p>
     </div>
   </div>
 </section>
@@ -276,7 +278,7 @@ h1{font-size:clamp(68px,10vw,124px);font-weight:700;line-height:.86;margin-inlin
   <h2>Experience and education</h2>
   <dl class="exp">
     <div><dt>In progress</dt><dd><b>IBM Business Analyst Professional Certificate</b>Coursera. Eight courses with a capstone project.</dd></div>
-    <div><dt>2021 to 2023</dt><dd><b>Bachelor of Education</b>Himachal Pradesh. Trained to explain complex ideas simply.</dd></div>
+    <div><dt>2021 to 2023</dt><dd><b>Bachelor of Education</b>Abhilashi University. Trained to explain complex ideas simply.</dd></div>
     <div><dt>October to November 2020</dt><dd><b>Intern, Digifluidz</b>Developed a project management app with role-based features, task assignment and progress tracking.</dd></div>
     <div><dt>2019 to 2021</dt><dd><b>Master's in Computer Science</b>Central University of Himachal Pradesh.</dd></div>
     <div><dt>2016 to 2019</dt><dd><b>Bachelor of Science</b>Himachal Pradesh University.</dd></div>

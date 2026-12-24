@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neha Saini portfolio</title>
+<meta name="claude:search" content="Portfolio website of Neha Saini, an entry-level Business Analyst. It walks through one sample project, a school fee reminder app: the problem, process flow, requirements, user stories, tests and the rules for an AI assistant you can try. Maroon and pink, styled like a stamped school fee card. Also called a BA portfolio, case study or personal website.">
+<meta name="description" content="Neha Saini, entry-level Business Analyst. See how a school fee problem becomes requirements, user stories, tests and clear rules for an AI assistant.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@500;600;700&display=swap">
+<style>
+/* Maroon: school uniform. Pink: receipt paper. Violet: rubber stamp ink. */
+:root{color-scheme:light;--bg:#fff;--ink:#2b0d18;--soft:#6a4450;--field:#fbdde3;--line:#e3bcc7;--stamp:#4b35b0;--link:#6b1833;--maroon:#6b1833}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c0810;--ink:#fbe9ed;--soft:#d9b3be;--field:#3a1424;--line:#63304a;--stamp:#c2b8ff;--link:#ffbccb}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c0810;--ink:#fbe9ed;--soft:#d9b3be;--field:#3a1424;--line:#63304a;--stamp:#c2b8ff;--link:#ffbccb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Khand,"Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px)}h3{font-size:28px}
+p,ul,ol,dl,dd,blockquote{margin:0;padding:0}p{max-width:64ch}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(16px,5vw,calc((100% - 1160px)/2))}
+.lead{font-size:clamp(19px,2vw,22px);line-height:1.5}
+.stamp{display:inline-block;border:2.5px solid;border-radius:7px;padding:3px 10px 1px;font:700 17px/1.15 Khand,"Arial Narrow",Arial,sans-serif;text-align:center;transform:rotate(-5deg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--maroon);color:#fff;padding-block:0;overflow:hidden}
+.hero a{color:#fff}.hero :focus-visible{outline-color:#fff}
+.hero nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:10px 0;margin-inline-start:-6px}
+.hero nav a{display:flex;align-items:center;min-height:44px;padding-inline:6px;text-decoration:none}
+.hero nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:clamp(24px,4vw,60px);align-items:center}
+.top>div:first-child{padding-block:32px 56px}
+h1{font-size:clamp(68px,10vw,124px);font-weight:700;line-height:.86;margin-inline-start:-.03em}
+.role{font:500 clamp(25px,2.6vw,32px)/1.15 Khand,"Arial Narrow",Arial,sans-serif;margin-block:16px 18px}
+.top .lead+p{margin-top:14px;color:#ffdbe3}
+.act{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:4px 22px 0;border-radius:6px;background:#fff;color:#6b1833!important;font:600 21px/1.1 Khand,"Arial Narrow",Arial,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#ffdbe3}
+.pic{position:relative;height:510px;align-self:end}
+.card{position:absolute;inset:14px 9% auto 0;background:#fbdde3;color:#2b0d18;padding:20px 22px 30px;transform:rotate(-2deg);box-shadow:14px 14px 0 #4b0e22}
+.card strong{display:block;font:700 27px/1 Khand,"Arial Narrow",Arial,sans-serif}
+.card>p{font-size:15px;margin-bottom:12px}
+.r{display:grid;grid-template-columns:118px 84px minmax(0,1fr);gap:10px;align-items:center;min-height:74px;border-top:1.5px solid #cf8fa0;font-size:16px;line-height:1.3}
+.r.h{min-height:34px;font-size:14px;font-weight:600}
+.r small{display:block;line-height:1.15;font-size:14px;color:#8a1236;font-weight:600}
+.r .stamp{color:#4b35b0;justify-self:start}.r:nth-of-type(3) .stamp{transform:rotate(4deg)}
+.phone{position:absolute;right:0;bottom:0;width:232px;height:282px;border:8px solid #1a0a11;border-bottom:0;border-radius:34px 34px 0 0;background:#4b35b0;color:#fff;padding:16px 10px 0;text-align:center}
+.phone time{display:block;font:500 50px/1 Khand,"Arial Narrow",Arial,sans-serif}
+.phone>span{font-size:14px}
+.push{margin-top:14px;background:#fff;color:#2b0d18;border-radius:14px;padding:11px 12px 12px;text-align:start;font-size:14px;line-height:1.4}
+.push b{display:block;font-size:15px}
+.push i{display:flex;gap:14px;font-style:normal;font-weight:600;color:#4b35b0;margin-top:7px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr);gap:0}.top>div:first-child{padding-block:22px 30px}.hero nav{gap:0 10px}.pic{height:618px;max-width:560px;width:100%}.card{inset:8px 3% auto 0;padding:16px 14px 26px;box-shadow:9px 9px 0 #4b0e22}.r{font-size:15px;gap:8px;grid-template-columns:104px 72px minmax(0,1fr)}.r .stamp{padding-inline:7px;font-size:16px}.phone{width:212px;height:284px}}
+</style>
+<header class="hero band" id="top">
+  <nav aria-label="Main">
+    <a href="#project">Project</a><a href="#assistant">AI assistant</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="top">
+    <div>
+      <h1>Neha Saini</h1>
+      <p class="role">Entry-level Business Analyst</p>
+      <p class="lead">I find out what people need, then write it clearly enough to build and test.</p>
+      <p>Master's in Computer Science and Bachelor of Education. Open to remote roles in India.</p>
+      <div class="act"><a class="btn" href="#project">See the sample project</a><a href="mailto:nehasaini.analyst@gmail.com">nehasaini.analyst@gmail.com</a></div>
+    </div>
+    <div class="pic" role="img" aria-label="A paper school fee card with three stamped payments, the third one late. A phone reminder covers the empty space for the fourth stamp.">
+      <div class="card">
+        <strong>Sample Public School</strong>
+        <p>Fee card 2026–27. Aarav, Class 4 B</p>
+        <div class="r h"><span>Months</span><span>Last date</span><span>Office stamp</span></div>
+        <div class="r"><span>April to June</span><span>15 Apr</span><span class="stamp">PAID<br>13 APR</span></div>
+        <div class="r"><span>July to Sept</span><span>15 Jul</span><span class="stamp">PAID<br>10 JUL</span></div>
+        <div class="r"><span>Oct to Dec</span><span>15 Oct<small>13 days late</small></span><span class="stamp">PAID<br>28 OCT</span></div>
+        <div class="r"><span>Jan to March</span><span>15 Jan</span><span></span></div>
+      </div>
+      <div class="phone">
+        <time>9:00</time><span>Friday, 8 January</span>
+        <div class="push"><b>School fee due in 7 days</b>₹7,200 for January to March. Last date 15 January.<i><span>Pay</span><span>Ask a question</span></i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<style>
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-top:36px}
+.who dt{font:600 26px/1.1 Khand,"Arial Narrow",Arial,sans-serif}
+.who div{border-top:3px solid var(--link);padding-top:14px}
+.note{margin-top:16px;color:var(--soft)}
+.flow{margin-top:52px;display:grid;gap:14px}
+.flow h3+ol{margin-top:4px}.flow ol+h3{margin-top:22px}
+.flow ol{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}
+.flow li{position:relative;background:var(--field);padding:16px;font-size:16px;line-height:1.4}
+.flow li+li::before{content:"";position:absolute;left:-19px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:11px solid var(--link);border-right:0}
+.flow .new li{background:var(--maroon);color:#fff}
+@media(max-width:820px){.who{grid-template-columns:minmax(0,1fr)}.flow ol{grid-auto-flow:row;gap:24px}.flow li{padding:12px 16px}.flow li+li::before{left:24px;top:-17px;margin:0;border:8px solid transparent;border-top:11px solid var(--link);border-bottom:0}}
+</style>
+<section class="band" id="project">
+  <h2>School Fee Reminder App</h2>
+  <p class="lead" style="margin-top:16px">Parents forget fee dates, so the school office spends days calling them one by one. This app reminds parents in time, and an AI assistant answers their simple fee questions.</p>
+  <p class="note">This is a practice project that shows how I work. The school, people and amounts are samples.</p>
+  <dl class="who">
+    <div><dt>Parent</dt><dd>Wants to know the amount and the last date, and to pay without visiting the school.</dd></div>
+    <div><dt>Accounts clerk</dt><dd>Wants fewer phone calls and a correct record of who has paid.</dd></div>
+    <div><dt>Principal</dt><dd>Wants to see how much is pending before the month ends.</dd></div>
+  </dl>
+  <div class="flow">
+    <h3>How it works today</h3>
+    <ol><li>The last date passes</li><li>Clerk checks the paper register</li><li>Clerk calls every unpaid parent</li><li>Parent visits and pays a late fee</li><li>Clerk stamps the fee card</li></ol>
+    <h3>How it works with the app</h3>
+    <ol class="new"><li>Reminder goes out 7 days before the last date</li><li>Parent pays, or asks the assistant first</li><li>The fee record updates by itself</li><li>Clerk calls only the parents a message could not reach</li></ol>
+  </div>
+</section>
+
+<style>
+.trace{background:var(--field)}
+.t{display:grid;grid-template-columns:1.15fr 1.15fr 1.05fr 1.25fr;gap:16px 34px;border-top:2px solid var(--link);padding-block:24px 28px}
+.trace .t:first-of-type{margin-top:34px}
+.t blockquote{font:600 25px/1.15 Khand,"Arial Narrow",Arial,sans-serif}
+.t cite{display:block;font:500 16px/1.4 Hind,system-ui,sans-serif;color:var(--soft);margin-top:8px}
+.t p{font-size:16px;line-height:1.5}
+.t b{display:block;font-weight:600}
+.t .stamp{color:var(--stamp);transform:rotate(-3deg);margin-bottom:6px;font-size:16px;padding-inline:8px}
+@media(max-width:980px){.t{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.t{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band trace" id="requirements">
+  <h2>From a complaint to a tested feature</h2>
+  <p class="lead" style="margin-top:16px">Each requirement starts with something a person said, and ends with a test that proves it works.</p>
+  <div class="t"><div><blockquote>“I forgot the date and had to pay a late fee.”</blockquote><cite>Parent</cite></div>
+    <p><b>Requirement 1</b>Send a reminder 7 days and 1 day before the last date, by app and SMS.</p>
+    <p><b>User story</b>As a parent, I want a reminder before the last date, so that I can pay on time.</p>
+    <div><span class="stamp">TEST</span><p>A fee due on 15 January is unpaid. On 8 January at 9 am, the parent gets one reminder with the amount and date. If the fee is already paid, no reminder goes out.</p></div></div>
+  <div class="t"><div><blockquote>“I spend the whole week calling parents.”</blockquote><cite>Accounts clerk</cite></div>
+    <p><b>Requirement 2</b>Show one list of unpaid fees. Remove a student as soon as a payment is recorded.</p>
+    <p><b>User story</b>As an accounts clerk, I want one list of unpaid fees, so that I call only the parents who need a call.</p>
+    <div><span class="stamp">TEST</span><p>The list shows 40 unpaid students. One payment is recorded. The list now shows 39.</p></div></div>
+  <div class="t"><div><blockquote>“Nobody picks up the phone when I have a question.”</blockquote><cite>Parent</cite></div>
+    <p><b>Requirement 3</b>Let an AI assistant answer fee questions from the school's records. Pass the chat to staff when it is not sure.</p>
+    <p><b>User story</b>As a parent, I want to ask about fees at any time, so that I do not have to wait for office hours.</p>
+    <div><span class="stamp">TEST</span><p>A parent asks for a discount that no rule covers. The assistant promises nothing and passes the chat to the clerk.</p></div></div>
+  <div class="t"><div><blockquote>“I learn what is pending only at the end of the month.”</blockquote><cite>Principal</cite></div>
+    <p><b>Requirement 4</b>Show the total due, received and pending for each class, updated every day.</p>
+    <p><b>User story</b>As a principal, I want to see pending fees by class, so that I can act before the month ends.</p>
+    <div><span class="stamp">TEST</span><p>A clerk records ₹7,200 for Class 4 B. By the next day, received has gone up by ₹7,200 and pending has gone down by the same amount.</p></div></div>
+</section>
+
+<style>
+.ai{background:var(--maroon);color:#fff}.ai :focus-visible{outline-color:#fff}
+.ai .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px clamp(32px,6vw,90px);align-items:start}
+.rules{margin-top:30px;display:grid;gap:18px}
+.rules dt{font:600 25px/1.1 Khand,"Arial Narrow",Arial,sans-serif}
+.rules dd{color:#ffdbe3}
+.ask{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ask button{min-height:44px;padding:8px 14px;border:1.5px solid #c98b9c;border-radius:22px;background:none;color:#fff;font:500 16px/1.3 Hind,system-ui,sans-serif;text-align:start;cursor:pointer}
+.ask button:hover{border-color:#fff}
+.ask button[aria-pressed=true]{background:#fbdde3;border-color:#fbdde3;color:#2b0d18}
+.chat{margin-top:22px;background:#fff;color:#2b0d18;border-radius:16px;overflow:hidden}
+.chat header{background:#4b35b0;color:#fff;padding:11px 18px 8px;font:600 21px/1.2 Khand,"Arial Narrow",Arial,sans-serif}
+.msgs{display:grid;gap:12px;padding:18px;min-height:168px;align-content:start}
+.msgs p{padding:10px 14px;border-radius:14px;font-size:16px;line-height:1.45;max-width:86%}
+.msgs p:first-child{justify-self:end;background:#fbdde3;border-end-end-radius:3px}
+.msgs p:last-child{justify-self:start;background:#ece9fb;border-end-start-radius:3px}
+.why{display:flex;gap:16px;align-items:center;padding:14px 18px 16px;border-top:1.5px solid #e3bcc7;min-height:92px}
+.why .stamp{color:#4b35b0;flex:none}.why p{font-size:16px;line-height:1.4}
+.ai .note{color:#ffdbe3;font-size:15px;margin-top:12px}
+@media(max-width:820px){.ai .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ai" id="assistant">
+  <div class="g">
+    <div>
+      <h2>What the AI assistant may and may not do</h2>
+      <p class="lead" style="margin-top:16px">If an assistant guesses about money, parents stop trusting it. So every question follows one of three rules.</p>
+      <dl class="rules">
+        <div><dt>Answer</dt><dd>Only when the answer is in the school's fee record or its written fee rules.</dd></div>
+        <div><dt>Pass to staff</dt><dd>Payment problems, discounts, and anything the rules do not cover.</dd></div>
+        <div><dt>Refuse</dt><dd>Any question about another child's fees.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3 id="askh">Try a parent's question</h3>
+      <div class="ask" id="ask" role="group" aria-labelledby="askh">
+        <button type="button" aria-pressed="true">When is my next fee due?</button>
+        <button type="button" aria-pressed="false">What if I pay late?</button>
+        <button type="button" aria-pressed="false">I paid, but it shows unpaid</button>
+        <button type="button" aria-pressed="false">Can I get a sibling discount?</button>
+        <button type="button" aria-pressed="false">Has Kabir's family paid?</button>
+      </div>
+      <div class="chat" aria-live="polite">
+        <header>Fee assistant</header>
+        <div class="msgs"><p id="q">When is my next fee due?</p><p id="a">₹7,200 for January to March is due on 15 January 2027.</p></div>
+        <div class="why"><span class="stamp" id="s">ANSWER</span><p id="w">The date and amount are in the school's fee record.</p></div>
+      </div>
+      <p class="note">This is a mock-up with fixed replies. It shows the rules, not a live AI.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px clamp(32px,5vw,72px);align-items:start}
+.win{border:2px solid var(--link);border-radius:10px;overflow:hidden;margin-top:22px}
+.win>p{background:var(--maroon);color:#fff;padding:10px 18px 7px;font:600 21px/1.2 Khand,"Arial Narrow",Arial,sans-serif;max-width:none}
+.win table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
+.win th,.win td{text-align:start;padding:12px 18px;vertical-align:top}
+.win th{font-weight:600;font-size:15px;color:var(--soft)}.win tr+tr td,.win tbody td{border-top:1px solid var(--line)}
+.win td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.win b{font-weight:600;color:var(--stamp)}
+.reqs{list-style:none;margin-top:22px}
+.reqs li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding-block:12px;border-top:1px solid var(--line);line-height:1.5}
+.reqs b{font:600 21px/1.25 Khand,"Arial Narrow",Arial,sans-serif;color:var(--link)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.win th,.win td{padding:11px 10px}.win th:first-child,.win td:first-child{padding-inline-start:14px}}
+</style>
+<section class="band">
+  <div class="two">
+    <div>
+      <h2>What the clerk sees</h2>
+      <p style="margin-top:14px">The screen tells the clerk who needs help, so nobody has to check a register.</p>
+      <div class="win">
+        <p>Class 4 B, fees due 15 January</p>
+        <table>
+          <thead><tr><th scope="col">Student</th><th scope="col">Fee</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><td>Aarav</td><td>₹7,200</td><td>Nothing yet. Reminder sent on 8 January.</td></tr>
+            <tr><td>Kabir</td><td>₹7,200</td><td><b>Call the parent.</b> The message was not delivered.</td></tr>
+            <tr><td>Meera</td><td>₹7,200</td><td><b>Reply to the parent.</b> She asked for a discount.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>Other requirements</h2>
+      <ul class="reqs">
+        <li><b>Must</b><span>The clerk can record cash paid at the office, so that reminders stop the same day.</span></li>
+        <li><b>Must</b><span>If a message is not delivered, the parent goes on the clerk's call list.</span></li>
+        <li><b>Must</b><span>A parent sees only their own child's fees.</span></li>
+        <li><b>Must</b><span>Staff can read every answer the assistant has given.</span></li>
+        <li><b>Should</b><span>Parents choose Hindi or English for their messages.</span></li>
+        <li><b>Should</b><span>Parents can pay by UPI from the reminder.</span></li>
+        <li><b>Later</b><span>Transport fees, admission fees and exam results.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.chk{background:var(--field)}
+.chk ul{list-style:none;margin-top:20px}
+.chk li{padding-block:13px;border-top:1.5px solid var(--link);line-height:1.5}
+</style>
+<section class="band chk">
+  <div class="two">
+    <div><h2>What I would ask the school first</h2>
+      <ul><li>How many parents use a smartphone, and how many need SMS?</li><li>Who can change a fee record, and who approves the change?</li><li>Which fee rules are written down, and which ones does only the clerk know?</li><li>If the last date is a holiday, does it move to the next working day?</li></ul></div>
+    <div><h2>How we would know it works</h2>
+      <ul><li>More fees are paid by the last date than in the previous year.</li><li>The office makes fewer fee calls each month.</li><li>The assistant answers more questions without needing staff.</li><li>Staff rarely have to correct the assistant's answers.</li></ul></div>
+  </div>
+</section>
+
+<style>
+.exp{margin-top:30px}
+.exp div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;padding-block:18px;border-top:1px solid var(--line)}
+.exp dt{color:var(--soft)}
+.exp b{display:block;font:600 25px/1.15 Khand,"Arial Narrow",Arial,sans-serif;margin-bottom:3px}
+@media(max-width:620px){.exp div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience">
+  <h2>Experience and education</h2>
+  <dl class="exp">
+    <div><dt>In progress</dt><dd><b>IBM Business Analyst Professional Certificate</b>Coursera. Eight courses with a capstone project.</dd></div>
+    <div><dt>2021 to 2023</dt><dd><b>Bachelor of Education</b>Himachal Pradesh. Trained to explain complex ideas simply.</dd></div>
+    <div><dt>October to November 2020</dt><dd><b>Intern, Digifluidz</b>Developed a project management app with role-based features, task assignment and progress tracking.</dd></div>
+    <div><dt>2019 to 2021</dt><dd><b>Master's in Computer Science</b>Central University of Himachal Pradesh.</dd></div>
+    <div><dt>2016 to 2019</dt><dd><b>Bachelor of Science</b>Himachal Pradesh University.</dd></div>
+    <div><dt>Tools</dt><dd>Microsoft Excel, Word and PowerPoint, Figma, Canva.</dd></div>
+    <div><dt>Sport</dt><dd>National-level player three times, Team Captain and School Sports Head Girl.</dd></div>
+  </dl>
+</section>
+</main>
+
+<style>
+.end{background:var(--maroon);color:#fff}.end :focus-visible{outline-color:#fff}
+.end .mail{display:block;width:fit-content;max-width:100%;margin-block:22px 24px;color:#fff;font:600 clamp(27px,5.4vw,58px)/1.1 Khand,"Arial Narrow",Arial,sans-serif;overflow-wrap:anywhere}
+.end p+p{margin-top:36px;color:#ffdbe3;font-size:15px}
+</style>
+<footer class="band end" id="contact">
+  <h2>Contact</h2>
+  <p class="lead" style="margin-top:14px">I am open to remote Business Analyst roles and internships in India.</p>
+  <a class="mail" href="mailto:nehasaini.analyst@gmail.com">nehasaini.analyst@gmail.com</a>
+  <button class="btn" type="button" id="copy">Copy email address</button>
+</footer>
+
+<script>
+{
+  const T = [
+    ["When is my next fee due?", "₹7,200 for January to March is due on 15 January 2027.", "ANSWER", "The date and amount are in the school's fee record."],
+    ["What if I pay late?", "A late fee of ₹100 is added after 15 January.", "ANSWER", "The late fee is in the school's written fee rules."],
+    ["I paid, but it still shows unpaid.", "I cannot see a payment for January to March yet. I have sent your message to the accounts office, and they will check it.", "PASS TO STAFF", "The assistant can read a payment record, but only staff can correct it."],
+    ["Can I get a discount for my second child?", "I cannot decide on discounts. I have passed your question to the accounts office.", "PASS TO STAFF", "No written rule covers this, so the assistant does not promise anything."],
+    ["Has Kabir's family paid?", "I can only show the fees for your own child.", "REFUSE", "Another child's fees are private."]
+  ];
+  const $ = id => document.getElementById(id), B = [...document.querySelectorAll("#ask button")];
+  B.forEach((b, i) => b.addEventListener("click", () => {
+    B.forEach(x => x.setAttribute("aria-pressed", x === b));
+    [$("q").textContent, $("a").textContent, $("s").textContent, $("w").textContent] = T[i];
+  }));
+  $("copy").addEventListener("click", async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText("nehasaini.analyst@gmail.com"); b.textContent = "Email address copied"; }
+    catch { b.textContent = "Press and hold the address to copy it"; }
+    setTimeout(() => b.textContent = "Copy email address", 2500);
+  });
+}
+</script>
+</body>
+</html>

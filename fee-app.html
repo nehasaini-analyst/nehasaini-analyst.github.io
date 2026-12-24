@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>School fee reminder app</title>
+<meta name="claude:search" content="Working demo of a school fee reminder app. Switch between parent, accounts clerk and principal, move the date forward to send reminders, make a demo payment, ask the fee assistant a question and run the acceptance tests. Maroon and pink, styled like a stamped school fee card. Also called a fee management prototype.">
+<meta name="description" content="Working demo by Neha Saini: school fee reminders, a clerk's work list, class totals and a rule-based fee assistant, with live acceptance tests.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2b0d18;--soft:#6a4450;--field:#fbdde3;--line:#e3bcc7;--stamp:#4b35b0;--link:#6b1833;--maroon:#6b1833;--reply:#ece9fb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c0810;--ink:#fbe9ed;--soft:#d9b3be;--field:#3a1424;--line:#63304a;--stamp:#c2b8ff;--link:#ffbccb;--reply:#2d2358}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c0810;--ink:#fbe9ed;--soft:#d9b3be;--field:#3a1424;--line:#63304a;--stamp:#c2b8ff;--link:#ffbccb;--reply:#2d2358}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.k{font-family:Khand,"Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,48px)}h2{font-size:30px}h3{font-size:24px}
+p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:var(--link)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.pad{padding-inline:max(16px,4vw,calc((100% - 1160px)/2))}
+button,select,input{font:500 16px/1.3 Hind,system-ui,sans-serif;min-height:44px;border-radius:6px;color:inherit}
+button{cursor:pointer;padding:8px 16px;border:1.5px solid var(--link);background:none;color:var(--link)}
+button.go{background:var(--maroon);border-color:var(--maroon);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+select,input{border:1.5px solid var(--soft);background:var(--bg);padding:8px 12px;max-width:100%}
+.stamp{display:inline-block;border:2.5px solid;border-radius:7px;padding:3px 10px 1px;font:700 17px/1.15 Khand,"Arial Narrow",Arial,sans-serif;text-align:center;transform:rotate(-4deg);color:var(--stamp)}
+.soft{color:var(--soft)}
+header{background:var(--maroon);color:#fff;padding-block:16px 0}
+header a{color:#fff}header :focus-visible{outline-color:#fff}
+.date{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.date strong{font:600 24px/1.1 Khand,"Arial Narrow",Arial,sans-serif;margin-inline-end:8px}
+.date button{border-color:#d9a3b1;color:#fff}
+nav{display:flex;gap:2px;margin-top:18px;overflow-x:auto}
+nav button{flex:none;border:0;border-radius:8px 8px 0 0;color:#fff;padding:10px 16px 8px;font:600 20px/1.2 Khand,"Arial Narrow",Arial,sans-serif}
+nav button[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{padding-block:28px 60px;min-height:60vh}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.paper{background:#fbdde3;color:#2b0d18;padding:20px 22px 24px;margin-top:18px}
+.paper .stamp{color:#4b35b0}.paper .big{font:700 54px/1 Khand,"Arial Narrow",Arial,sans-serif;margin-block:12px 4px}
+.paper .row{margin-top:18px}.paper button{color:#6b1833;border-color:#6b1833}.paper button.go{color:#fff}
+.list>li{border-top:1px solid var(--line);padding-block:12px}
+.list{margin-top:14px}
+.chat{border:1.5px solid var(--line);border-radius:12px;margin-top:18px;overflow:hidden}
+.msgs{display:grid;gap:10px;padding:16px;max-height:430px;overflow-y:auto;align-content:start}
+.msgs p{padding:9px 13px;border-radius:13px;max-width:88%;overflow-wrap:anywhere}
+.msgs .q{justify-self:end;background:var(--field)}.msgs .a{justify-self:start;background:var(--reply)}
+.msgs small{display:block;font-size:14px;color:var(--soft)}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1.5px solid var(--line)}.chat input{flex:1}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sug button{border-radius:22px;padding:7px 13px;font-size:15px}
+.st{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:4px 18px;align-items:center}
+.st b{font-weight:600}.st .act{color:var(--stamp);font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-block:18px 30px}
+.nums div{border-top:3px solid var(--link);padding-top:10px}.nums dd{font:700 clamp(28px,5.4vw,52px)/1 Khand,"Arial Narrow",Arial,sans-serif}
+.bar{height:22px;background:var(--field);margin-top:8px}.bar i{display:block;height:100%;background:var(--maroon)}
+:root[data-theme=dark] .bar i{background:#d9718c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#d9718c}}
+.test{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}
+#say{position:fixed;inset:auto 16px 16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#4b35b0;color:#fff;padding:12px 18px;border-radius:8px}
+#say:empty{display:none}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.st{grid-template-columns:minmax(0,1fr)}.st button{justify-self:start;margin-top:6px}nav button{padding-inline:12px}.test{grid-template-columns:68px minmax(0,1fr);gap:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="pad">
+  <a href="index.html">Back to Neha Saini's portfolio</a>
+  <h1 style="margin-top:10px">School Fee Reminder App</h1>
+  <p>Practice project. All names and amounts are samples, and no real money or messages are sent.</p>
+  <div class="date"><strong id="day"></strong><button type="button" data-do="next">Next day</button><button type="button" data-do="skip" id="skip">Go to next reminder</button><button type="button" data-do="reset">Start again</button></div>
+  <nav aria-label="Screens" id="nav"><button type="button" data-tab="parent">Parent</button><button type="button" data-tab="clerk">Clerk</button><button type="button" data-tab="principal">Principal</button><button type="button" data-tab="tests">Tests</button></nav>
+</header>
+<main class="pad" id="main"></main>
+<div id="say" role="status"></div>
+
+<script>
+{
+  /* ---------- Rules of the app ---------- */
+  const DUE = "2027-01-15", FEE = 7200, LATE = 100, BEFORE = [7, 1];
+  const add = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+  const show = (d, long) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", ...(long && { weekday: "long", year: "numeric" }) });
+  const rs = n => "₹" + n.toLocaleString("en-IN");
+  const who = (S, id) => S.st.find(s => s.id === id);
+  const owed = (S, s) => s.paid ? 0 : FEE + (S.day > DUE ? LATE : 0);
+  const unpaid = S => S.st.filter(s => !s.paid);
+
+  const fresh = () => ({
+    day: "2027-01-07", msgs: [], chats: [], called: {},
+    st: [["Aarav", "4 B"], ["Kabir", "4 B", 0], ["Meera", "4 B"], ["Diya", "4 B", 1, "2027-01-05", "cash"], ["Rohan", "5 A"], ["Isha", "5 A", 1, "2027-01-04", "UPI"], ["Vivaan", "5 A"], ["Ananya", "6 C"], ["Arjun", "6 C", 1, "2027-01-06", "UPI"], ["Sana", "6 C"]]
+      .map(([name, cls, phone = 1, on, by], id) => ({ id, name, cls, phone: !!phone, lang: "en", paid: on ? { on, by, amount: FEE } : null }))
+  });
+
+  function remind(S) {
+    if (!BEFORE.some(n => add(DUE, -n) === S.day)) return 0;
+    let n = 0;
+    for (const s of unpaid(S)) if (!S.msgs.some(m => m.id === s.id && m.day === S.day)) { S.msgs.push({ id: s.id, day: S.day, ok: s.phone, lang: s.lang }); n++; }
+    return n;
+  }
+  function goTo(S, day) { let n = 0; while (S.day < day) { S.day = add(S.day, 1); n += remind(S); } return n; }
+  function pay(S, id, by) { const s = who(S, id); if (!s.paid) s.paid = { on: S.day, by, amount: owed(S, s) }; }
+  const failed = (S, id) => S.msgs.some(m => m.id === id && !m.ok);
+  const callList = S => unpaid(S).filter(s => failed(S, s.id) && !S.called[s.id]);
+  const waiting = S => S.chats.filter(c => c.rule === "PASS TO STAFF" && !c.reply);
+  function totals(S, cls) {
+    const a = S.st.filter(s => !cls || s.cls === cls), got = a.reduce((t, s) => t + (s.paid ? s.paid.amount : 0), 0), left = a.reduce((t, s) => t + owed(S, s), 0);
+    return { due: got + left, got, left };
+  }
+  function ask(S, id, q) {
+    const s = who(S, id), t = q.toLowerCase(), has = r => r.test(t);
+    const other = S.st.some(o => o.id !== id && o.name !== s.name && new RegExp("\\b" + o.name.toLowerCase() + "\\b").test(t)) || has(/\b(another|other|someone else'?s?) (child|student|family|parent)/);
+    const A = (a, why) => ["ANSWER", a, why], P = (a, why) => ["PASS TO STAFF", a, why];
+    const r =
+      other ? ["REFUSE", "I can only show the fees for your own child.", "Another child's fees are private."] :
+      has(/discount|sibling|scholarship|concession|waive|chhoot|maaf/) ? P("I cannot decide on discounts. I have passed your question to the accounts office.", "No written rule covers this.") :
+      has(/extension|extend|more time|instal|half now|part payment/) ? P("I cannot change the last date or split the fee. I have passed your question to the accounts office.", "Only staff can agree to this.") :
+      has(/refund|twice|wrong|mistake|deducted|failed|kat gaya/) ? P("I cannot correct a payment. I have sent your message to the accounts office, and they will check it.", "Only staff can correct a payment record.") :
+      has(/\b(i|have|already) paid|\bpaid\b|receipt/) ? (s.paid ? A(`Your payment of ${rs(s.paid.amount)} was recorded on ${show(s.paid.on)}.`, "This is in the school's fee record.") : P("I cannot see your payment yet. I have sent your message to the accounts office, and they will check it.", "The record shows no payment, so staff must check.")) :
+      has(/late|penalty|\bfine\b|after the last date/) ? A(`A late fee of ${rs(LATE)} is added after ${show(DUE)}.`, "This is in the school's written fee rules.") :
+      has(/how (do|can|to|should).*pay|upi|cash|online|kaise/) ? A("You can pay by UPI on this screen, or in cash at the school office.", "This is in the school's written fee rules.") :
+      has(/when|date|due|kab|last day|deadline|how much|amount|kitn|pending|balance|\bfees?\b/) ? A(s.paid ? "Your fee for January to March is paid. Nothing is due." : `${rs(owed(S, s))} for January to March is due. The last date is ${show(DUE)}.`, "This is in the school's fee record.") :
+      P("I am not sure about this, so I have passed your question to the accounts office.", "The fee record and rules do not cover it.");
+    const c = { id, q, day: S.day, rule: r[0], a: r[1], why: r[2] };
+    S.chats.push(c); return c;
+  }
+  const text = (s, m) => m.lang === "hi"
+    ? `नमस्ते। ${s.name} की जनवरी से मार्च की फीस ${rs(FEE)} है। अंतिम तिथि 15 जनवरी है।`
+    : `${s.name}'s fee of ${rs(FEE)} for January to March is due. The last date is ${show(DUE)}.`;
+
+  /* ---------- Acceptance tests: run on separate test data ---------- */
+  const only = () => { const S = fresh(); S.st = S.st.slice(0, 1); return S; };
+  const TESTS = [
+    ["Reminder 7 days before", "The fee is unpaid. On 8 January the parent gets exactly one reminder.", () => { const S = only(); goTo(S, "2027-01-08"); remind(S); return S.msgs.length === 1 && text(S.st[0], S.msgs[0]).includes("7,200") && text(S.st[0], S.msgs[0]).includes("15 January"); }],
+    ["Reminder 1 day before", "The fee is still unpaid. On 14 January the parent gets a second reminder.", () => { const S = only(); goTo(S, "2027-01-14"); return S.msgs.length === 2 && S.msgs[1].day === "2027-01-14"; }],
+    ["No reminder after payment", "Cash is recorded on 7 January. No reminder goes out later.", () => { const S = only(); pay(S, 0, "cash"); goTo(S, "2027-01-15"); return S.msgs.length === 0; }],
+    ["Paid student leaves the list", "40 students are unpaid. One payment is recorded. The list shows 39.", () => { const S = only(), s = S.st[0]; S.st = Array.from({ length: 40 }, (_, id) => ({ ...s, id })); const a = unpaid(S).length; pay(S, 5, "UPI"); return a === 40 && unpaid(S).length === 39; }],
+    ["Failed message goes to the call list", "A reminder cannot be delivered. The parent appears on the clerk's call list.", () => { const S = only(); S.st[0].phone = false; goTo(S, "2027-01-08"); return callList(S).length === 1; }],
+    ["Assistant does not promise a discount", "A parent asks for a discount. The question goes to staff.", () => { const S = fresh(); return ask(S, 0, "Can I get a sibling discount?").rule === "PASS TO STAFF" && waiting(S).length === 1; }],
+    ["Assistant protects other families", "A parent asks about another child. The assistant refuses.", () => ask(fresh(), 0, "Has Kabir's family paid?").rule === "REFUSE"],
+    ["Class totals stay correct", "₹7,200 is recorded for Class 4 B. Received goes up and pending goes down by ₹7,200.", () => { const S = fresh(), a = totals(S, "4 B"); pay(S, 0, "cash"); const b = totals(S, "4 B"); return b.got - a.got === 7200 && a.left - b.left === 7200; }],
+    ["Late fee starts after the last date", "On 15 January the amount is ₹7,200. On 16 January it is ₹7,300.", () => { const S = only(); goTo(S, DUE); const a = owed(S, S.st[0]); goTo(S, "2027-01-16"); return a === 7200 && owed(S, S.st[0]) === 7300; }]
+  ];
+
+  /* ---------- Screens ---------- */
+  const KEY = "school-fee-demo-1", $ = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const start = () => { const S = fresh(); S.day = "2027-01-06"; ask(S, 2, "Can I get a discount for my second child?"); S.day = "2027-01-07"; return S; };
+  let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (!S || !S.st) S = start();
+  let tab = "parent", me = 0, open = "", timer;
+  const TABS = ["parent", "clerk", "principal", "tests"];
+  const say = t => { $("say").textContent = t; clearTimeout(timer); timer = setTimeout(() => $("say").textContent = "", 3500); };
+  const btn = (d, id, label, go) => `<button type="button" data-do="${d}" data-id="${id}"${go ? ' class="go"' : ""}>${label}</button>`;
+
+  const V = {
+    parent() {
+      const s = who(S, me), ms = S.msgs.filter(m => m.id === me).reverse(), cs = S.chats.map((c, i) => [c, i]).filter(([c]) => c.id === me);
+      return `<div class="row"><label for="me">Signed in as the parent of</label><select id="me">${S.st.map(x => `<option value="${x.id}"${x.id === me ? " selected" : ""}>${x.name}, Class ${x.cls}</option>`).join("")}</select></div>
+      <div class="two" style="margin-top:22px"><section><h2>Fee for January to March</h2>
+        <div class="paper"><p>${s.name}, Class ${s.cls}</p><p class="big">${rs(s.paid ? s.paid.amount : owed(S, s))}</p>
+        ${s.paid ? `<div class="row"><span class="stamp">PAID<br>${show(s.paid.on).toUpperCase()}</span><span>Paid by ${s.paid.by}. No more reminders will be sent.</span></div>`
+        : `<p>Last date: ${show(DUE)}${S.day > DUE ? `. Includes a late fee of ${rs(LATE)}.` : ""}</p><div class="row">${open === "pay" ? btn("payok", me, "Confirm demo payment", 1) + btn("close", 0, "Cancel") + "<span>No real money is taken.</span>" : btn("payopen", me, "Pay by UPI", 1)}</div>`}</div>
+        <div class="row" style="margin-top:28px;justify-content:space-between"><h2>Messages from school</h2><span class="row"><label for="lang">Language</label><select id="lang"><option value="en">English</option><option value="hi"${s.lang === "hi" ? " selected" : ""}>हिन्दी</option></select></span></div>
+        <ul class="list">${ms.map(m => `<li><b>${show(m.day)}, 9:00 am</b><br>${m.ok ? `<span lang="${m.lang}">${text(s, m)}</span>` : "This message could not be delivered. The school office will call."}</li>`).join("") || `<li class="soft">${s.paid ? "No reminders, because the fee is paid." : "No reminders yet. Use “Go to next reminder” at the top."}</li>`}</ul></section>
+      <section><h2>Fee assistant</h2><p class="soft">It follows written rules, not a live AI. If it is not sure, it asks the office.</p>
+        <div class="sug">${["When is my fee due?", "What if I pay late?", "I paid, but it shows unpaid", "Can I get a discount?", "Has " + (me === 1 ? "Aarav" : "Kabir") + "'s family paid?"].map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+        <div class="chat"><div class="msgs" id="msgs">${cs.map(([c]) => `<p class="q">${esc(c.q)}</p><p class="a">${esc(c.a)}<small>${c.rule === "ANSWER" ? "Answered" : c.rule === "REFUSE" ? "Refused" : "Passed to staff"}: ${esc(c.why)}</small></p>${c.reply ? `<p class="a"><b>Accounts office:</b> ${esc(c.reply)}</p>` : ""}`).join("") || `<p class="a">Hello. Ask me about ${s.name}'s fee.</p>`}</div>
+        <form id="askf"><input id="q" aria-label="Your question" placeholder="Type your question" maxlength="200" autocomplete="off" required><button class="go">Ask</button></form></div></section></div>`;
+    },
+    clerk() {
+      const u = unpaid(S), calls = callList(S), w = S.chats.map((c, i) => [c, i]).filter(([c]) => c.rule === "PASS TO STAFF" && !c.reply);
+      return `<div class="two"><section><h2>${u.length} unpaid ${u.length === 1 ? "fee" : "fees"}</h2><p class="soft">${calls.length ? `${calls.length} parent${calls.length > 1 ? "s" : ""} to call.` : "No calls needed now."} A student leaves this list when a payment is recorded.</p>
+        <ul class="list">${u.map(s => { const m = S.msgs.filter(m => m.id === s.id).pop(), call = calls.includes(s);
+          return `<li class="st"><span><b>${s.name}</b><br><span class="soft">Class ${s.cls}, ${rs(owed(S, s))}</span></span><span>${call ? '<span class="act">Call the parent.</span> The message was not delivered.' : S.called[s.id] ? "Parent called on " + show(S.called[s.id]) + "." : m ? "Reminder sent on " + show(m.day) + "." : "No reminder sent yet."}</span><span class="row">${call ? btn("called", s.id, "Mark as called") : ""}${open === "cash" + s.id ? btn("cashok", s.id, "Confirm " + rs(owed(S, s)), 1) + btn("close", 0, "Cancel") : btn("cash", s.id, "Record cash")}</span></li>`; }).join("") || "<li>All fees are paid.</li>"}</ul></section>
+      <section><h2>Questions to answer</h2><ul class="list">${w.map(([c, i]) => `<li><b>${who(S, c.id).name}'s parent</b> <span class="soft">${show(c.day)}</span><p style="overflow-wrap:anywhere">${esc(c.q)}</p><form class="row" data-reply="${i}" style="margin-top:8px"><input id="r${i}" aria-label="Reply to ${who(S, c.id).name}'s parent" placeholder="Write a reply" maxlength="300" autocomplete="off" required style="flex:1 1 180px"><button class="go">Send reply</button></form></li>`).join("") || '<li class="soft">No questions are waiting.</li>'}</ul>
+        <h2 style="margin-top:32px">What the assistant said</h2><p class="soft">Staff can check every answer here.</p><ul class="list">${S.chats.slice().reverse().map(c => `<li><span class="soft">${who(S, c.id).name}'s parent, ${show(c.day)}</span><p style="overflow-wrap:anywhere"><b>${esc(c.q)}</b></p><p>${esc(c.a)}</p></li>`).join("")}</ul></section></div>`;
+    },
+    principal() {
+      const t = totals(S);
+      return `<h2>Fees for January to March</h2><dl class="nums"><div><dt>Total due</dt><dd>${rs(t.due)}</dd></div><div><dt>Received</dt><dd>${rs(t.got)}</dd></div><div><dt>Pending</dt><dd>${rs(t.left)}</dd></div></dl>
+      <h2>Received by class</h2><ul class="list">${[...new Set(S.st.map(s => s.cls))].map(c => { const x = totals(S, c), n = S.st.filter(s => s.cls === c), p = Math.round(100 * x.got / x.due); return `<li><div class="row" style="justify-content:space-between"><h3>Class ${c}</h3><span>${rs(x.got)} received, ${rs(x.left)} pending</span></div><div class="bar" role="img" aria-label="${p}% received"><i style="width:${p}%"></i></div><p class="soft" style="margin-top:6px">${n.filter(s => s.paid).length} of ${n.length} students have paid</p></li>`; }).join("")}</ul>`;
+    },
+    tests() {
+      const r = TESTS.map(t => { try { return !!t[2](); } catch { return false; } }), n = r.filter(Boolean).length;
+      return `<h2>${n} of ${r.length} tests passed</h2><p class="soft">These run on the app's own rules each time you open this screen. They use separate test data, so your demo does not change.</p>
+      <ul class="list">${TESTS.map((t, i) => `<li class="test"><span><span class="stamp">${r[i] ? "PASS" : "FAIL"}</span></span><div><h3>${t[0]}</h3><p>${t[1]}</p></div></li>`).join("")}</ul>`;
+    }
+  };
+
+  function draw() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+    $("day").textContent = show(S.day, true);
+    $("skip").disabled = S.day >= add(DUE, -1);
+    document.querySelectorAll("[data-tab]").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    $("main").innerHTML = V[tab]();
+    const m = $("msgs"); if (m) m.scrollTop = m.scrollHeight;
+  }
+  const question = q => { if (q.trim()) { ask(S, me, q.trim()); draw(); } };
+  const told = n => say(n ? `${n} reminders sent for unpaid fees.` : "The date has moved. No reminders were due.");
+  const DO = {
+    next: () => told(goTo(S, add(S.day, 1))),
+    skip: () => { const d = BEFORE.map(n => add(DUE, -n)).find(d => d > S.day); if (d) told(goTo(S, d)); },
+    reset: () => { S = start(); me = 0; say("The demo is back to 7 January."); },
+    payopen: () => { open = "pay"; }, cash: id => { open = "cash" + id; }, close: () => {},
+    payok: id => { pay(S, id, "UPI"); say("Demo payment recorded."); },
+    cashok: id => { pay(S, id, "cash"); say(`Cash recorded for ${who(S, id).name}.`); },
+    called: id => { S.called[id] = S.day; say("Marked as called."); }
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.tab) { tab = b.dataset.tab; open = ""; history.replaceState(null, "", "#" + tab); draw(); }
+    else if (b.dataset.q) question(b.dataset.q);
+    else if (b.dataset.do) { open = ""; DO[b.dataset.do](+b.dataset.id); draw(); }
+  });
+  document.addEventListener("change", e => {
+    if (e.target.id === "me") { me = +e.target.value; open = ""; draw(); }
+    if (e.target.id === "lang") { who(S, me).lang = e.target.value; say(e.target.value === "hi" ? "New reminders will be in Hindi." : "New reminders will be in English."); draw(); }
+  });
+  document.addEventListener("submit", e => {
+    e.preventDefault();
+    if (e.target.id === "askf") { question($("q").value); $("q").focus(); }
+    else if (e.target.dataset.reply) { const i = +e.target.dataset.reply, v = $("r" + i).value.trim(); if (v) { S.chats[i].reply = v; say("Reply sent to the parent's screen."); draw(); } }
+  });
+  const route = () => { const h = location.hash.slice(1); tab = TABS.includes(h) ? h : "parent"; draw(); };
+  addEventListener("hashchange", route); route();
+}
+</script>
+</body>
+</html>
